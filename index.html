@@ -657,22 +657,35 @@ function copyText(text){
     ok ? resolve() : reject(new Error('copy failed'));
   });
 }
-/* quota button: copy the quotation, then the link itself opens KakaoTalk open chat */
+/* quotation button: copy the quotation, then open the KakaoTalk open chat */
 const KAKAO_URL = 'https://open.kakao.com/o/sAoTXP0i';
-document.getElementById('askLink').href = KAKAO_URL;
-document.getElementById('askLink').onclick = () => {
-  if (!cartEntries().length) return; // general inquiry: just open the chat
-  const text = quoteText();
-  copyText(text).then(() => {
-    toast('견적 내역이 복사되었어요! 열린 카카오톡 오픈채팅에 그대로 붙여넣기 해 주세요.', 3200);
-  }).catch(() => {
-    const box = document.getElementById('lines');
-    const pre = document.createElement('textarea');
-    pre.value = text; pre.setAttribute('readonly','');
-    pre.style.cssText = 'width:100%; min-height:180px; margin:8px 0 0; font:12px ui-monospace,monospace; border:1px solid var(--line); border-radius:8px; padding:8px; background:var(--card); color:var(--ink)';
-    box.appendChild(pre); pre.focus(); pre.select();
-    toast('자동 복사가 막혀 있습니다. 열린 채팅창에 아래 내용을 길게 눌러 복사해 붙여넣어 주세요.', 3600);
-  });
+const askLinkEl = document.getElementById('askLink');
+askLinkEl.href = KAKAO_URL;
+function openChat(){
+  let win = null;
+  try { win = window.open(KAKAO_URL, '_blank'); } catch (e) { win = null; }
+  if (win) { try { win.opener = null; } catch (e) {} }
+  else { window.location.href = KAKAO_URL; } // popup blocked: same-tab fallback
+}
+askLinkEl.onclick = (ev) => {
+  // let the browser handle ctrl/cmd/shift-click natively
+  if (ev && (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || (typeof ev.button === 'number' && ev.button !== 0))) return true;
+  if (ev && ev.preventDefault) ev.preventDefault();
+  if (cartEntries().length){
+    const text = quoteText();
+    copyText(text).then(() => {
+      toast('견적 내역이 복사되었어요! 열린 카카오톡 오픈채팅에 그대로 붙여넣기 해 주세요.', 3200);
+    }).catch(() => {
+      const box = document.getElementById('lines');
+      const pre = document.createElement('textarea');
+      pre.value = text; pre.setAttribute('readonly','');
+      pre.style.cssText = 'width:100%; min-height:180px; margin:8px 0 0; font:12px ui-monospace,monospace; border:1px solid var(--line); border-radius:8px; padding:8px; background:var(--card); color:var(--ink)';
+      box.appendChild(pre); pre.focus(); pre.select();
+      toast('자동 복사가 막혀 있습니다. 열린 채팅창에 아래 내용을 길게 눌러 복사해 붙여넣어 주세요.', 3600);
+    });
+  }
+  openChat();
+  return false;
 };
 
 /* ---------- boot ---------- */
