@@ -52,6 +52,11 @@
     content:"▲"; position:absolute; right:-6px; top:-26px; font-size:190px; line-height:1;
     color:rgba(245,197,24,.10); pointer-events:none;
   }
+
+  .lang-switch{display:flex;gap:6px;justify-content:flex-end;margin-bottom:14px;position:relative;z-index:2}
+  .lang-switch a{color:#f7f4ea;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border:1px solid rgba(247,244,234,.45);border-radius:999px}
+  .lang-switch a:hover{border-color:var(--accent);color:var(--accent)}
+  .lang-switch a.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
   .eyebrow{
     font-family:"Barlow Condensed",sans-serif; letter-spacing:.22em; font-size:11.5px;
     text-transform:uppercase; color:var(--accent); font-weight:600;
@@ -256,6 +261,7 @@
 <header class="cover">
   <div class="wrap">
     <div class="langswitch"><a href="index.html" hreflang="ko">한국어</a></div>
+    <nav class="lang-switch" aria-label="Language"><a href="/">한국어</a><a href="/en.html">English</a><a href="/ru.html" class="active" aria-current="page">Русский</a></nav>
     <div class="eyebrow">Jiangsu NanXi · Каталог запчастей</div>
     <h1>NanXi Elevator Parts<span style="display:block;font-size:15px;font-weight:600;margin-top:6px;">запчасти для лифтов · поставщик из Китая (Нанкин)</span></h1>
     <p class="lead">55 популярных позиций запчастей для лифтов от производителя и поставщика NanXi (провинция Цзянсу). Совместимые запчасти для Otis, Mitsubishi, Hitachi, KONE, Toshiba и ThyssenKrupp. Отгрузка из Нанкина, Китай. Принимаем оптовые запросы.</p>

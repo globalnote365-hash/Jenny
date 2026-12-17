@@ -55,6 +55,11 @@
     content:"▲"; position:absolute; right:-6px; top:-26px; font-size:190px; line-height:1;
     color:rgba(245,197,24,.10); pointer-events:none;
   }
+
+  .lang-switch{display:flex;gap:6px;justify-content:flex-end;margin-bottom:14px;position:relative;z-index:2}
+  .lang-switch a{color:#f7f4ea;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border:1px solid rgba(247,244,234,.45);border-radius:999px}
+  .lang-switch a:hover{border-color:var(--accent);color:var(--accent)}
+  .lang-switch a.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
   .eyebrow{
     font-family:"Barlow Condensed",sans-serif; letter-spacing:.22em; font-size:11.5px;
     text-transform:uppercase; color:var(--accent); font-weight:600;
@@ -254,6 +259,7 @@
 
 <header class="cover">
   <div class="wrap">
+    <nav class="lang-switch" aria-label="Language"><a href="/" class="active" aria-current="page">한국어</a><a href="/en.html">English</a><a href="/ru.html">Русский</a></nav>
     <div class="eyebrow">Jiangsu NanXi · Sourcing Catalog</div>
     <h1>NanXi Elevator Parts<span style="display:block;font-size:15px;font-weight:600;margin-top:6px;">난시 엘리베이터 부품 · 한국 총 대리</span></h1>
     <p class="lead">중국 장쑤성 난시 엘리베이터 부품 공급사 인기 품목 55선. 브랜드별 호환 모델과 위안화 원가, 예상 국내 판매가를 한 화면에서 확인하고 견적함에 담아 소싱 문의로 넘기세요.</p>
